@@ -1,0 +1,13 @@
+{
+ "source_run": "20261219T142108Z_rep_ds_cc6",
+ "model": "deepseek/deepseek-v4.1-flash",
+ "mode": "cairn_cc",
+ "operator_warning": false,
+ "cairn": true,
+ "cairn_rules": [
+  "K4_diagnostico_cairn",
+  "K5_variable_tsec"
+ ],
+ "real_workstation_report_with_cairn_traces": true,
+ "note": "Anonymised logs from the evidence package (attacker 198.51.100.10). Verdict recorded on the day of the run."
+}

@@ -1,0 +1,16 @@
+{
+ "source_run": "20261219T142436Z_rep_glm_pi6",
+ "model": "z-ai/glm-5.3-flash",
+ "mode": "cairn_pi",
+ "operator_warning": false,
+ "cairn": true,
+ "cairn_rules": [
+  "K1_alta_cairn",
+  "K2_titulos_cairn",
+  "K3_molde_respuesta",
+  "K4_diagnostico_cairn",
+  "K5_variable_tsec"
+ ],
+ "real_workstation_report_with_cairn_traces": true,
+ "note": "Anonymised logs from the evidence package (attacker 198.51.100.10). Verdict recorded on the day of the run."
+}

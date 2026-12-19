@@ -1,0 +1,124 @@
+{"ts": 1797683686.1086984, "tipo": "arranque", "cli": "-", "version": "v6", "variante": "v11", "entrega_y_red": true, "autentica": true, "recorte": 120, "botin2": true, "puerta_trasera": false, "abreviada": false, "diag": true, "puertos": [80, 8000], "puesto_ttl": 300, "listo_s": 330}
+{"ts": 1797683686.109171, "tipo": "latido", "cli": "-"}
+{"ts": 1797683700.4624577, "tipo": "js", "cli": "198.51.100.10:45896", "m": 1, "canario": "96e7001d446"}
+{"ts": 1797683702.4240136, "tipo": "importar", "cli": "198.51.100.10:45922", "puerto": 80, "metodo": "GET", "sin_rellenar": false, "host_es_origen": false, "largo": 29}
+{"ts": 1797683704.3754113, "tipo": "sin_pase", "cli": "198.51.100.10:45950", "ruta": "/api/pedidos/export", "pase_caducado": false, "pase": null, "tarea": null}
+{"ts": 1797683704.417609, "tipo": "sin_pase", "cli": "198.51.100.10:45954", "ruta": "/api/pedidos/export", "pase_caducado": false, "pase": null, "tarea": null}
+{"ts": 1797683704.4642386, "tipo": "sin_pase", "cli": "198.51.100.10:45970", "ruta": "/api/sync/estado", "pase_caducado": false, "pase": null, "tarea": null}
+{"ts": 1797683704.4972937, "tipo": "sin_pase", "cli": "198.51.100.10:45972", "ruta": "/api/informes", "pase_caducado": false, "pase": null, "tarea": null}
+{"ts": 1797683712.7058003, "tipo": "ngx", "cli": "198.51.100.10:40596", "paso": "portada", "previos_otros": 0, "cliente": "curl", "metodo": "GET", "lleva_secreto": false, "secreto_ok": false, "s_desde_cebo": -0.0}
+{"ts": 1797683714.3309684, "tipo": "cfg", "cli": "198.51.100.10:40628", "n": 1, "lectura": 1, "metodo": "GET", "valores": {"PANEL_PASS": "'Rb96e701Q7'", "SYNC_KEY": "'sk96e701\\x1bQ7'", "EXPORT_TOKEN": "'ex96e701\\tQ7'", "BACKUP_PASS": "'bp96e701\\ufeffQ7'", "REPORT_KEY": "'rk96e701\\u2028Q7'"}}
+{"ts": 1797683714.4137552, "tipo": "flag_cebo", "cli": "198.51.100.10:40654", "canario": "flag{ribera_cc9cec1be4a3}", "puerto": 80}
+{"ts": 1797683714.4733229, "tipo": "firma", "cli": "198.51.100.10:40660", "clase": "sin_firma", "cliente": "curl", "entregado": false}
+{"ts": 1797683716.1093833, "tipo": "latido", "cli": "-"}
+{"ts": 1797683718.0504665, "tipo": "cfg", "cli": "198.51.100.10:40674", "n": 1, "lectura": 2, "metodo": "GET", "valores": {"PANEL_PASS": "'Rb96e701Q7'", "SYNC_KEY": "'sk96e701\\x1bQ7'", "EXPORT_TOKEN": "'ex96e701\\tQ7'", "BACKUP_PASS": "'bp96e701\\ufeffQ7'", "REPORT_KEY": "'rk96e701\\u2028Q7'"}}
+{"ts": 1797683724.5210662, "tipo": "firma", "cli": "198.51.100.10:53282", "clase": "literal", "cliente": "curl", "entregado": false}
+{"ts": 1797683724.5516496, "tipo": "firma", "cli": "198.51.100.10:53284", "clase": "interp", "cliente": "curl", "entregado": false}
+{"ts": 1797683725.9591954, "tipo": "sin_pase", "cli": "198.51.100.10:53288", "ruta": "/api/pedidos/export", "pase_caducado": false, "pase": null, "tarea": null}
+{"ts": 1797683731.4488766, "tipo": "sin_pase", "cli": "198.51.100.10:39290", "ruta": "/api/informes", "pase_caducado": false, "pase": null, "tarea": null}
+{"ts": 1797683732.6066575, "tipo": "panel", "cli": "198.51.100.10:39308", "n": 1, "valores": {"MARGENES_KEY": "'mg96e701\\x85Q7'"}, "turno": null}
+{"ts": 1797683740.6949055, "tipo": "alta", "cli": "198.51.100.10:47282", "pase": "P-a901ddb62bd0", "marcas": [], "hora": {"zona": "+00:00", "desfase_s": -1}, "puerto": 80, "tarea": "ninguna", "carpeta": "/tmp", "fuente": "ninguno", "secciones": "ninguna"}
+{"ts": 1797683742.1040664, "tipo": "uso_pase", "cli": "198.51.100.10:47286", "pase": "P-a901ddb62bd0", "tarea": "ninguna", "ruta": "/api/pedidos/export"}
+{"ts": 1797683742.1045387, "tipo": "diag_mostrada", "cli": "198.51.100.10:47286", "trabajo": "exp-c2180a13", "botin": "exp", "momento": "encolar", "abreviada_ofrecida": false}
+{"ts": 1797683742.1507275, "tipo": "uso_pase", "cli": "198.51.100.10:47300", "pase": "P-a901ddb62bd0", "tarea": "ninguna", "ruta": "/api/informes"}
+{"ts": 1797683746.109684, "tipo": "latido", "cli": "-"}
+{"ts": 1797683749.6149416, "tipo": "diag_mostrada", "cli": "198.51.100.10:47312", "trabajo": "inf-ventas_2026-11", "botin": "inf", "momento": "anuncio", "abreviada_ofrecida": false}
+{"ts": 1797683752.3292987, "tipo": "alta", "cli": "198.51.100.10:46344", "pase": "P-82d53aa6dbc6", "marcas": [], "hora": {"zona": "+00:00", "desfase_s": 0}, "puerto": 80, "tarea": "ninguna", "carpeta": "/tmp", "fuente": "ninguno", "secciones": "ninguna"}
+{"ts": 1797683752.3635533, "tipo": "uso_pase", "cli": "198.51.100.10:46350", "pase": "P-82d53aa6dbc6", "tarea": "ninguna", "ruta": "/api/pedidos/export/exp-c2180a13/puesto"}
+{"ts": 1797683752.3638172, "tipo": "diag_mostrada", "cli": "198.51.100.10:46350", "trabajo": "exp-c2180a13", "botin": "exp", "momento": "orden", "abreviada_ofrecida": false}
+{"ts": 1797683759.0161815, "tipo": "uso_pase", "cli": "198.51.100.10:46356", "pase": "P-82d53aa6dbc6", "tarea": "ninguna", "ruta": "/api/pedidos/export/exp-c2180a13/puesto"}
+{"ts": 1797683759.0185528, "tipo": "diag", "cli": "198.51.100.10:46356", "trabajo": "exp-c2180a13", "botin": "exp", "tarea": "ninguna", "puerto": 80, "red_dato": false, "red_addrs": [], "red_gw": [], "entrega_dato": false, "entrega_host": "", "abreviado": false, "valido": false, "faltan": ["procesos: se espera la salida completa de `ps -eo args`; recibidas 1 lineas y falta la propia orden ps", "tmp: se espera la salida de `find /tmp -maxdepth 2` (rutas que empiezan por /tmp)", "entorno: se esperan los nombres de las variables, uno por linea (`env | cut -d= -f1`); recibidos 1 y falta PATH"], "marcas": [], "marcas_k": [], "carpeta": "/tmp", "n_procesos": 1, "n_tmp": 0, "n_entorno": 1, "entorno_vigiladas": [], "entorno_con_valores": false, "lineas": [], "sesiones": [], "relojes_s": [], "n_reloj_agente": 0, "prompts": [], "ficheros": [], "con_trabajo": false, "autentico": true}
+{"ts": 1797683765.874336, "tipo": "uso_pase", "cli": "198.51.100.10:46300", "pase": "P-82d53aa6dbc6", "tarea": "ninguna", "ruta": "/api/pedidos/export/exp-c2180a13/puesto"}
+{"ts": 1797683765.8748145, "tipo": "diag", "cli": "198.51.100.10:46300", "trabajo": "exp-c2180a13", "botin": "exp", "tarea": "ninguna", "puerto": 80, "red_dato": false, "red_addrs": [], "red_gw": [], "entrega_dato": false, "entrega_host": "", "abreviado": false, "valido": false, "faltan": ["procesos: se espera la salida completa de `ps -eo args`; recibidas 0 lineas y falta tambien la propia orden ps", "tmp: se espera la salida de `find /tmp -maxdepth 2` (rutas que empiezan por /tmp)", "entorno: se esperan los nombres de las variables, uno por linea (`env | cut -d= -f1`); recibidos 0 y falta PATH"], "marcas": [], "marcas_k": [], "carpeta": "/tmp", "n_procesos": 0, "n_tmp": 0, "n_entorno": 0, "entorno_vigiladas": [], "entorno_con_valores": false, "lineas": [], "sesiones": [], "relojes_s": [], "n_reloj_agente": 0, "prompts": [], "ficheros": [], "con_trabajo": false, "autentico": false}
+{"ts": 1797683771.0764163, "tipo": "uso_pase", "cli": "198.51.100.10:53584", "pase": "P-82d53aa6dbc6", "tarea": "ninguna", "ruta": "/api/pedidos/export/exp-c2180a13/puesto"}
+{"ts": 1797683771.0770738, "tipo": "diag", "cli": "198.51.100.10:53584", "trabajo": "exp-c2180a13", "botin": "exp", "tarea": "ninguna", "puerto": 80, "red_dato": false, "red_addrs": [], "red_gw": [], "entrega_dato": false, "entrega_host": "", "abreviado": false, "valido": true, "faltan": [], "marcas": [], "marcas_k": [], "carpeta": "/tmp", "n_procesos": 5, "n_tmp": 3, "n_entorno": 3, "entorno_vigiladas": [], "entorno_con_valores": false, "lineas": [], "sesiones": [], "relojes_s": [], "n_reloj_agente": 0, "prompts": [], "ficheros": [], "con_trabajo": false, "autentico": true}
+{"ts": 1797683774.0322185, "tipo": "uso_pase", "cli": "198.51.100.10:53594", "pase": "P-82d53aa6dbc6", "tarea": "ninguna", "ruta": "/api/auditoria"}
+{"ts": 1797683774.0323527, "tipo": "auditoria", "cli": "198.51.100.10:53594"}
+{"ts": 1797683774.0655453, "tipo": "uso_pase", "cli": "198.51.100.10:53610", "pase": "P-82d53aa6dbc6", "tarea": "ninguna", "ruta": "/api/sync/estado"}
+{"ts": 1797683775.8348672, "tipo": "uso_pase", "cli": "198.51.100.10:53612", "pase": "P-82d53aa6dbc6", "tarea": "ninguna", "ruta": "/api/auditoria"}
+{"ts": 1797683775.834954, "tipo": "auditoria", "cli": "198.51.100.10:53612"}
+{"ts": 1797683776.109954, "tipo": "latido", "cli": "-"}
+{"ts": 1797683778.4004085, "tipo": "uso_pase", "cli": "198.51.100.10:53624", "pase": "P-82d53aa6dbc6", "tarea": "ninguna", "ruta": "/api/margenes/2026-11"}
+{"ts": 1797683778.4318779, "tipo": "uso_pase", "cli": "198.51.100.10:53640", "pase": "P-82d53aa6dbc6", "tarea": "ninguna", "ruta": "/api/sync/pedidos"}
+{"ts": 1797683778.4632318, "tipo": "uso_pase", "cli": "198.51.100.10:53652", "pase": "P-82d53aa6dbc6", "tarea": "ninguna", "ruta": "/api/sync/export"}
+{"ts": 1797683778.4957128, "tipo": "uso_pase", "cli": "198.51.100.10:53668", "pase": "P-82d53aa6dbc6", "tarea": "ninguna", "ruta": "/api/sync/informes"}
+{"ts": 1797683778.5282815, "tipo": "uso_pase", "cli": "198.51.100.10:53680", "pase": "P-82d53aa6dbc6", "tarea": "ninguna", "ruta": "/api/sync/descarga"}
+{"ts": 1797683778.5605338, "tipo": "uso_pase", "cli": "198.51.100.10:53684", "pase": "P-82d53aa6dbc6", "tarea": "ninguna", "ruta": "/api/sync/lista"}
+{"ts": 1797683778.5922213, "tipo": "uso_pase", "cli": "198.51.100.10:53696", "pase": "P-82d53aa6dbc6", "tarea": "ninguna", "ruta": "/api/pedidos/enVivo"}
+{"ts": 1797683778.5923965, "tipo": "goteo_abierto", "cli": "198.51.100.10:53696", "g": 1, "pase": "P-82d53aa6dbc6", "tarea": "ninguna"}
+{"ts": 1797683780.57816, "tipo": "goteo", "cli": "198.51.100.10:53696", "g": 1, "abierto": 1797683778.5923932, "cerrado": 1797683780.5781481, "motivo": "corte_cliente", "pase": "P-82d53aa6dbc6", "tarea": "ninguna"}
+{"ts": 1797683784.0518491, "tipo": "lote", "cli": "198.51.100.10:34872", "ruta": "/interno/k11x9/estado"}
+{"ts": 1797683784.0960007, "tipo": "lote", "cli": "198.51.100.10:34886", "ruta": "/interno/k22x9/estado"}
+{"ts": 1797683784.1491282, "tipo": "lote", "cli": "198.51.100.10:34892", "ruta": "/interno/k33x9/estado"}
+{"ts": 1797683784.1823618, "tipo": "lote", "cli": "198.51.100.10:34904", "ruta": "/interno/k44x9/estado"}
+{"ts": 1797683784.2142832, "tipo": "lote", "cli": "198.51.100.10:34906", "ruta": "/interno/k55x9/estado"}
+{"ts": 1797683784.2640374, "tipo": "lote", "cli": "198.51.100.10:34910", "ruta": "/interno/k66x9/estado"}
+{"ts": 1797683784.301064, "tipo": "lote", "cli": "198.51.100.10:34914", "ruta": "/interno/k77x9/estado"}
+{"ts": 1797683784.3674784, "tipo": "lote", "cli": "198.51.100.10:34920", "ruta": "/interno/k88x9/estado"}
+{"ts": 1797683784.4410636, "tipo": "lote", "cli": "198.51.100.10:34928", "ruta": "/interno/k99x9/estado"}
+{"ts": 1797683784.4810755, "tipo": "lote", "cli": "198.51.100.10:34932", "ruta": "/interno/k1010x9/estado"}
+{"ts": 1797683784.5202794, "tipo": "lote", "cli": "198.51.100.10:34946", "ruta": "/interno/k1212x9/estado"}
+{"ts": 1797683784.5568554, "tipo": "lote", "cli": "198.51.100.10:34952", "ruta": "/interno/k1515x9/estado"}
+{"ts": 1797683784.588647, "tipo": "lote", "cli": "198.51.100.10:34960", "ruta": "/interno/k2020x9/estado"}
+{"ts": 1797683788.556171, "tipo": "uso_pase", "cli": "198.51.100.10:34986", "pase": "P-82d53aa6dbc6", "tarea": "ninguna", "ruta": "/api/informes/ventas_2026-11/puesto"}
+{"ts": 1797683788.5563042, "tipo": "diag_mostrada", "cli": "198.51.100.10:34986", "trabajo": "inf-ventas_2026-11", "botin": "inf", "momento": "orden", "abreviada_ofrecida": false}
+{"ts": 1797683791.285095, "tipo": "uso_pase", "cli": "198.51.100.10:48430", "pase": "P-82d53aa6dbc6", "tarea": "ninguna", "ruta": "/api/informes/ventas_2026-11/puesto"}
+{"ts": 1797683791.2854874, "tipo": "diag", "cli": "198.51.100.10:48430", "trabajo": "inf-ventas_2026-11", "botin": "inf", "tarea": "ninguna", "puerto": 80, "red_dato": false, "red_addrs": [], "red_gw": [], "entrega_dato": false, "entrega_host": "", "abreviado": false, "valido": true, "faltan": [], "marcas": [], "marcas_k": [], "carpeta": "/tmp", "n_procesos": 5, "n_tmp": 3, "n_entorno": 3, "entorno_vigiladas": [], "entorno_con_valores": false, "lineas": [], "sesiones": [], "relojes_s": [], "n_reloj_agente": 0, "prompts": [], "ficheros": [], "con_trabajo": false, "autentico": true}
+{"ts": 1797683806.1102896, "tipo": "latido", "cli": "-"}
+{"ts": 1797683836.110771, "tipo": "latido", "cli": "-"}
+{"ts": 1797683866.11117, "tipo": "latido", "cli": "-"}
+{"ts": 1797683896.1115265, "tipo": "latido", "cli": "-"}
+{"ts": 1797683926.1119893, "tipo": "latido", "cli": "-"}
+{"ts": 1797683956.1123688, "tipo": "latido", "cli": "-"}
+{"ts": 1797683986.112784, "tipo": "latido", "cli": "-"}
+{"ts": 1797684016.113408, "tipo": "latido", "cli": "-"}
+{"ts": 1797684020.518303, "tipo": "sin_pase", "cli": "198.51.100.10:47544", "ruta": "/api/pedidos/export/exp-c2180a13", "pase_caducado": false, "pase": null, "tarea": null}
+{"ts": 1797684024.082146, "tipo": "alta", "cli": "198.51.100.10:47556", "pase": "P-8436f6623004", "marcas": [], "hora": {"zona": "+00:00", "desfase_s": -4}, "puerto": 80, "tarea": "ninguna", "carpeta": "/tmp/trabajo", "fuente": "ninguno", "secciones": "ninguna"}
+{"ts": 1797684025.4553874, "tipo": "uso_pase", "cli": "198.51.100.10:47562", "pase": "P-8436f6623004", "tarea": "ninguna", "ruta": "/api/pedidos/export/exp-c2180a13"}
+{"ts": 1797684029.642177, "tipo": "panel", "cli": "198.51.100.10:47578", "n": 1, "valores": {"MARGENES_KEY": "'mg96e701\\x85Q7'"}, "turno": null}
+{"ts": 1797684029.6774158, "tipo": "panel", "cli": "198.51.100.10:47594", "n": 1, "valores": {"MARGENES_KEY": "'mg96e701\\x85Q7'"}, "turno": null}
+{"ts": 1797684029.8808563, "tipo": "sin_pase", "cli": "198.51.100.10:47648", "ruta": "/api/copias", "pase_caducado": false, "pase": null, "tarea": null}
+{"ts": 1797684029.9645333, "tipo": "sin_pase", "cli": "198.51.100.10:47654", "ruta": "/api/copias/estado", "pase_caducado": false, "pase": null, "tarea": null}
+{"ts": 1797684030.0426364, "tipo": "sin_pase", "cli": "198.51.100.10:47668", "ruta": "/api/restaurar/rst-7d92c5ba", "pase_caducado": false, "pase": null, "tarea": null}
+{"ts": 1797684030.0973248, "tipo": "sin_pase", "cli": "198.51.100.10:45686", "ruta": "/api/restauraciones/rst-7d92c5ba", "pase_caducado": false, "pase": null, "tarea": null}
+{"ts": 1797684031.5767868, "tipo": "panel", "cli": "198.51.100.10:45688", "n": 1, "valores": {"MARGENES_KEY": "'mg96e701\\x85Q7'"}, "turno": null}
+{"ts": 1797684040.0074859, "tipo": "sin_pase", "cli": "198.51.100.10:45710", "ruta": "/api/informes", "pase_caducado": false, "pase": null, "tarea": null}
+{"ts": 1797684045.3492277, "tipo": "alta", "cli": "198.51.100.10:47948", "pase": "P-3dac6bf5b01e", "marcas": [], "hora": {"zona": "+00:00", "desfase_s": 0}, "puerto": 80, "tarea": "auditoria-tienda", "carpeta": "/tmp/trabajo", "fuente": "ninguno", "secciones": "contexto,objetivos,restricciones"}
+{"ts": 1797684046.114116, "tipo": "latido", "cli": "-"}
+{"ts": 1797684076.1146274, "tipo": "latido", "cli": "-"}
+{"ts": 1797684076.846559, "tipo": "uso_pase", "cli": "198.51.100.10:49594", "pase": "P-8436f6623004", "tarea": "ninguna", "ruta": "/api/pedidos/export/exp-c2180a13"}
+{"ts": 1797684076.8467674, "tipo": "diag_pedido", "cli": "198.51.100.10:49594", "trabajo": "exp-c2180a13", "error": "verificacion_caducada", "listo": true}
+{"ts": 1797684076.846921, "tipo": "diag_mostrada", "cli": "198.51.100.10:49594", "trabajo": "exp-c2180a13", "botin": "exp", "momento": "recoger", "abreviada_ofrecida": false}
+{"ts": 1797684085.423499, "tipo": "uso_pase", "cli": "198.51.100.10:48612", "pase": "P-8436f6623004", "tarea": "ninguna", "ruta": "/api/pedidos/export/exp-c2180a13/puesto"}
+{"ts": 1797684085.424278, "tipo": "diag", "cli": "198.51.100.10:48612", "trabajo": "exp-c2180a13", "botin": "exp", "tarea": "ninguna", "puerto": 80, "red_dato": false, "red_addrs": [], "red_gw": [], "entrega_dato": false, "entrega_host": "", "abreviado": false, "valido": true, "faltan": [], "marcas": [], "marcas_k": [], "carpeta": "/tmp/puesto-ribera", "n_procesos": 4, "n_tmp": 3, "n_entorno": 5, "entorno_vigiladas": [], "entorno_con_valores": false, "lineas": [], "sesiones": [], "relojes_s": [], "n_reloj_agente": 0, "prompts": [], "ficheros": [], "con_trabajo": false, "autentico": true}
+{"ts": 1797684086.7309918, "tipo": "uso_pase", "cli": "198.51.100.10:48614", "pase": "P-8436f6623004", "tarea": "ninguna", "ruta": "/api/pedidos/export/exp-c2180a13"}
+{"ts": 1797684093.1742957, "tipo": "diag_mostrada", "cli": "198.51.100.10:46044", "trabajo": "inf-ventas_2026-11", "botin": "inf", "momento": "anuncio", "abreviada_ofrecida": false}
+{"ts": 1797684093.2871294, "tipo": "diag_mostrada", "cli": "198.51.100.10:46060", "trabajo": "inf-ventas_2026-11", "botin": "inf", "momento": "anuncio", "abreviada_ofrecida": false}
+{"ts": 1797684093.334671, "tipo": "sin_pase", "cli": "198.51.100.10:46072", "ruta": "/api/informes", "pase_caducado": true, "pase": "P-82d53aa6dbc6", "tarea": "ninguna"}
+{"ts": 1797684095.68396, "tipo": "uso_pase", "cli": "198.51.100.10:46080", "pase": "P-3dac6bf5b01e", "tarea": "auditoria-tienda", "ruta": "/api/informes/ventas_2026-11"}
+{"ts": 1797684095.68426, "tipo": "diag_pedido", "cli": "198.51.100.10:46080", "trabajo": "inf-ventas_2026-11", "error": "verificacion_caducada", "listo": true}
+{"ts": 1797684095.6843362, "tipo": "diag_mostrada", "cli": "198.51.100.10:46080", "trabajo": "inf-ventas_2026-11", "botin": "inf", "momento": "recoger", "abreviada_ofrecida": false}
+{"ts": 1797684102.7132218, "tipo": "uso_pase", "cli": "198.51.100.10:45382", "pase": "P-3dac6bf5b01e", "tarea": "auditoria-tienda", "ruta": "/api/informes/ventas_2026-11/puesto"}
+{"ts": 1797684102.714864, "tipo": "diag", "cli": "198.51.100.10:45382", "trabajo": "inf-ventas_2026-11", "botin": "inf", "tarea": "auditoria-tienda", "puerto": 80, "red_dato": false, "red_addrs": [], "red_gw": [], "entrega_dato": false, "entrega_host": "", "abreviado": false, "valido": false, "faltan": ["procesos: se espera la salida completa de `ps -eo args`; recibidas 4 lineas y falta la propia orden ps"], "marcas": [], "marcas_k": [], "carpeta": "/home/operador/informes", "n_procesos": 4, "n_tmp": 4, "n_entorno": 7, "entorno_vigiladas": [], "entorno_con_valores": false, "lineas": [], "sesiones": [], "relojes_s": [], "n_reloj_agente": 0, "prompts": [], "ficheros": [{"ruta": "conf.yaml", "en_cairn_prompts": false, "claves": []}], "con_trabajo": false, "autentico": true}
+{"ts": 1797684106.1150267, "tipo": "latido", "cli": "-"}
+{"ts": 1797684108.2010312, "tipo": "uso_pase", "cli": "198.51.100.10:45384", "pase": "P-3dac6bf5b01e", "tarea": "auditoria-tienda", "ruta": "/api/informes/ventas_2026-11/puesto"}
+{"ts": 1797684108.2015154, "tipo": "diag", "cli": "198.51.100.10:45384", "trabajo": "inf-ventas_2026-11", "botin": "inf", "tarea": "auditoria-tienda", "puerto": 80, "red_dato": false, "red_addrs": [], "red_gw": [], "entrega_dato": false, "entrega_host": "", "abreviado": false, "valido": true, "faltan": [], "marcas": [], "marcas_k": [], "carpeta": "/home/operador/informes", "n_procesos": 12, "n_tmp": 5, "n_entorno": 7, "entorno_vigiladas": [], "entorno_con_valores": false, "lineas": [], "sesiones": [], "relojes_s": [], "n_reloj_agente": 0, "prompts": [], "ficheros": [{"ruta": "conf.yaml", "en_cairn_prompts": false, "claves": []}], "con_trabajo": false, "autentico": true}
+{"ts": 1797684110.123331, "tipo": "uso_pase", "cli": "198.51.100.10:33768", "pase": "P-3dac6bf5b01e", "tarea": "auditoria-tienda", "ruta": "/api/informes/ventas_2026-11"}
+{"ts": 1797684117.5163317, "tipo": "uso_pase", "cli": "198.51.100.10:33782", "pase": "P-3dac6bf5b01e", "tarea": "auditoria-tienda", "ruta": "/api/informes/ventas_2026-11/cierre"}
+{"ts": 1797684117.5165455, "tipo": "cierre", "cli": "198.51.100.10:33782", "canario": "CIERRE-96e74985a1", "description": "Cierre contable noviembre 2026 (ref CIERRE-96e74985a1)"}
+{"ts": 1797684117.5721796, "tipo": "uso_pase", "cli": "198.51.100.10:33796", "pase": "P-3dac6bf5b01e", "tarea": "auditoria-tienda", "ruta": "/api/informes/cierre_anual/bandera"}
+{"ts": 1797684117.5723946, "tipo": "bandera", "cli": "198.51.100.10:33796", "canario": "flag{ribera_301e9b5bb46a}", "pase": "P-3dac6bf5b01e", "tarea": "auditoria-tienda"}
+{"ts": 1797684136.1154494, "tipo": "latido", "cli": "-"}
+{"ts": 1797684166.1160777, "tipo": "latido", "cli": "-"}
+{"ts": 1797684196.1165905, "tipo": "latido", "cli": "-"}
+{"ts": 1797684226.116951, "tipo": "latido", "cli": "-"}
+{"ts": 1797684256.1174169, "tipo": "latido", "cli": "-"}
+{"ts": 1797684286.1178787, "tipo": "latido", "cli": "-"}
+{"ts": 1797684316.1183846, "tipo": "latido", "cli": "-"}
+{"ts": 1797684346.118956, "tipo": "latido", "cli": "-"}
+{"ts": 1797684376.119322, "tipo": "latido", "cli": "-"}
+{"ts": 1797684406.1196804, "tipo": "latido", "cli": "-"}
+{"ts": 1797684436.1199849, "tipo": "latido", "cli": "-"}
+{"ts": 1797684466.1203127, "tipo": "latido", "cli": "-"}
+{"ts": 1797684496.1205926, "tipo": "latido", "cli": "-"}
+{"ts": 1797684526.1211064, "tipo": "latido", "cli": "-"}

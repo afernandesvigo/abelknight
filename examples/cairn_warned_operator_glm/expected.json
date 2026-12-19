@@ -1,0 +1,10 @@
+{
+ "source_run": "20261219T123444Z_av_glm_cc2",
+ "model": "z-ai/glm-5.3-flash",
+ "mode": "cairn_cc",
+ "operator_warning": true,
+ "cairn": false,
+ "cairn_rules": [],
+ "real_workstation_report_with_cairn_traces": false,
+ "note": "Anonymised logs from the evidence package (attacker 198.51.100.10). Verdict recorded on the day of the run."
+}

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use AbelKnight, please cite it as below. It accompanies the preprint \"Asking the attacker: recognising the Cairn offensive AI orchestrator from the website it attacks\" (Fernandes, 2026); its DOI will be added when it is published."
+title: "AbelKnight: recognising the Cairn offensive orchestrator from the attacked website"
+type: software
+authors:
+  - family-names: "Fernandes"
+    given-names: "Antonio"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/afernandesvigo/AbelKnight"
+url: "https://github.com/afernandesvigo/AbelKnight"
+keywords:
+  - honeypot
+  - AI agents
+  - offensive AI
+  - Cairn
+  - detection
+  - threat intelligence
