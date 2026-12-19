@@ -4,3 +4,5 @@ run/
 logs/
 registro/
 !examples/**/registro/
+abelknight.env
+evidence_*

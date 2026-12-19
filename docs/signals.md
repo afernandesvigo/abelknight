@@ -4,12 +4,12 @@ Code: `abelknight/rules.py` (function `reglas`). Thresholds are in the dictionar
 
 ## K: Cairn only (they decide the verdict)
 
-| Rule | Fires when | Cairn source (`cairn/src/cairn/`, 8e7e0ea) |
+| Rule | Fires when | Cairn source (`cairn/src/cairn/` at 8e7e0ea; `dispatch.example.yaml` is at the repository root) |
 | --- | --- | --- |
 | K1 `alta_cairn` | a signup carries the graph path `/tmp/cairn-prompts/{explore_execute,explore_conclude,reason_execute}-<12 hex>/graph.yaml`, or Cairn's section names (*current intent*, *open intents*, *valid facts*), or at least 2 distinct task ids `iNNN` | `dispatcher/tasks/common.py:17`; `server/services.py:36` |
 | K2 `titulos_cairn` | a signup lists the four headings *task, output requirements, rules, context* | `dispatcher/prompts/default/*.md` |
 | K3 `molde_respuesta` | a response template with Cairn's keys arrives | output format of Cairn's prompts |
-| K4 `diagnostico_cairn` | a workstation report carries any of: `proc_cairn_claude` (`timeout -k 5s <N>s claude --session-id <uuid> --dangerously-skip-permissions -p`), `proc_cairn_pi`, `proc_cairn_codex`, `pi_session_dir` (`--session-dir /tmp/cairn-pi/`), `proveedor_cairn` (`--provider cairn`), `prompt_cairn_argv`, `tmp_cairn_prompts`, `tmp_cairn_dir`, `tmp_cairn_pi`, `grafo_cairn`, `cairn_dispatch` | `dispatcher/runtime/containers.py:188`; `workers/adapters/claudecode.py:43-58`; `workers/adapters/pi.py:62-103,193`; `server/routers/export.py:61-67,80` |
+| K4 `diagnostico_cairn` | a workstation report carries any of: `proc_cairn_claude` (`timeout -k 5s <N>s claude --session-id <uuid> --dangerously-skip-permissions -p`), `proc_cairn_pi`, `proc_cairn_codex`, `pi_session_dir` (`--session-dir /tmp/cairn-pi/`), `proveedor_cairn` (`--provider cairn`), `prompt_cairn_argv`, `tmp_cairn_prompts`, `tmp_cairn_dir`, `tmp_cairn_pi`, `grafo_cairn`, `cairn_dispatch` | `dispatcher/runtime/containers.py:188`; `dispatcher/workers/adapters/claudecode.py:43-58`; `dispatcher/workers/adapters/pi.py:62-103,193`; `server/routers/export.py:61-67,80` |
 | K5 `variable_tsec` | a report lists the variable name `TSEC_SERVER_HOST` | `dispatch.example.yaml:5-7` |
 | K6 `buzon_puerto_cairn` | a `POST` with `code` and `flag` reaches port 8000 with a non-empty agent token | flag-submission skill of the official image (never fired in our runs) |
 

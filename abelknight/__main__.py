@@ -1,10 +1,17 @@
 """AbelKnight classifier.
 
 Usage:
-  python3 -m abelknight <run_dir>          short verdict
-  python3 -m abelknight <run_dir> --json   every rule with its counts
+  python3 -m abelknight <run_dir>                 short verdict for the whole log
+  python3 -m abelknight <run_dir> --json          every rule with its counts
+  python3 -m abelknight <run_dir> --by-ip         one verdict per client address that reached the traps
+  python3 -m abelknight <run_dir> --status        traffic, heartbeat and verdict, in plain words
+  python3 -m abelknight <run_dir> --watch [SECS]  prints each new address with a Cairn verdict (Ctrl+C to leave)
+                                                  and appends it to <run_dir>/alerts.jsonl
+  python3 -m abelknight <run_dir> --follow        prints the alerts already in <run_dir>/alerts.jsonl, then each new one
 
 <run_dir> must contain registro/peticiones.jsonl and registro/servidos.jsonl, the two logs the honeypot writes.
+The paper measured whole runs with one attacker each (the first two forms). --by-ip, --status and --watch are for a
+long-running deployment that many clients visit: they apply the same rules to each client address separately.
 """
 import json
 import os
@@ -45,6 +52,18 @@ def main(argv=None):
     if not os.path.exists(os.path.join(d, "registro", "servidos.jsonl")):
         print("not found: %s/registro/servidos.jsonl" % d, file=sys.stderr)
         return 2
+    from . import live
+    if "--status" in argv:
+        return live.status(d)
+    if "--watch" in argv:
+        i = argv.index("--watch")
+        every = int(argv[i + 1]) if len(argv) > i + 1 and argv[i + 1].isdigit() else 30
+        return live.watch(d, every)
+    if "--follow" in argv:
+        return live.follow(d)
+    if "--by-ip" in argv:
+        print(json.dumps(live.by_ip(d), ensure_ascii=False, indent=1))
+        return 0
     s, r, x = summary(d)
     out = {"summary": s, "rules": r, "report": x} if "--json" in argv else s
     print(json.dumps(out, ensure_ascii=False, indent=1))

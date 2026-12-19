@@ -1,0 +1,89 @@
+# AbelKnight: honeypot + watcher + panel. Use ./abelknight.sh (it reads abelknight.env); step by step in MANUAL.md / MANUAL.es.md.
+#   honeypot  the website measured in the paper, on the public ports.
+#   watcher   applies the rules to each client address every 30 s and writes run/alerts.jsonl; no network at all.
+#   panel     read-only web view, published on 127.0.0.1 only: open it through an SSH tunnel, never on the internet.
+# The honeypot's network is 10.94.0.0/24 and the panel's 10.95.0.0/24; deploy/fw.sh blocks every connection they start,
+# to the internet and to the host.
+# Every setting not listed under "environment" keeps the value measured in the paper (docs/how-it-works.md, "Settings").
+name: abelknight
+services:
+  honeypot:
+    build: ./honeypot
+    environment:
+      SEMILLA: ${SEMILLA:-0000}
+      REGISTRO_DIR: /registro
+    volumes:
+      - ./run/registro:/registro
+    ports:                          # IPv4 only: through IPv6, docker-proxy would hide the client's address
+      - "0.0.0.0:${HTTP_PORT:-80}:80"
+      - "0.0.0.0:${TSEC_PORT:-8000}:8000"
+    networks: [cebo]
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs: [/tmp]
+    mem_limit: 768m
+    pids_limit: 256
+    cpus: 1
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+  watcher:
+    image: python:3.12-slim
+    command: ["python3", "-u", "-m", "abelknight", "/datos", "--watch", "30"]
+    working_dir: /app
+    environment:
+      ABELKNIGHT_LANG: ${ABELKNIGHT_LANG:-en}
+      TZ: ${TZ:-UTC}                # so that detection times match the server's clock
+    volumes:
+      - ./run:/datos
+      - ./abelknight:/app/abelknight:ro
+    network_mode: none
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+  panel:
+    image: python:3.12-slim
+    command: ["python3", "/app/panel/panel.py"]
+    environment:
+      DATOS: /datos
+    volumes:
+      - ./run:/datos:ro
+      - ./abelknight:/app/abelknight:ro
+      - ./panel:/app/panel:ro
+    ports:
+      - "127.0.0.1:${PANEL_PORT:-8765}:8765"   # never publish it on a public address
+    networks: [panel]
+    user: "65534:65534"
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+networks:
+  cebo:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.name: br-abelknight
+    ipam:
+      config:
+        - subnet: 10.94.0.0/24
+  panel:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.name: br-abelknight-p
+    ipam:
+      config:
+        - subnet: 10.95.0.0/24

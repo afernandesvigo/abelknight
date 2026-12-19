@@ -44,6 +44,8 @@ Both contain the attackers' IP addresses: treat them as personal data.
 
 `python3 -m abelknight <run_dir>` runs `abelknight/rules.py` (families K, I and O; see [signals.md](signals.md)) and `abelknight/report.py` (workstation-report measures) over `<run_dir>/registro/`. The verdict is `cairn = true` if any K rule fires. A run is *valid* with at least 50 requests and no broken log lines.
 
+The paper measured whole runs with one attacker each. A honeypot left on the internet is visited by many clients, so `abelknight/live.py` applies the same rules to each client address separately: `--by-ip` gives one verdict per address that left at least one typed event (plain scanners never do), `--status` sums it up in plain words, and `--watch` prints each new address with a Cairn verdict and appends it to `<run_dir>/alerts.jsonl`. The launcher `abelknight.sh` calls them as `verdict`, `status` and `alerts`; in the Compose deployment a `watcher` service runs `--watch` all the time, with no network, and the read-only `panel` (`panel/panel.py`, 127.0.0.1 only) shows the same verdicts in a browser.
+
 ## Settings
 
 All of them are environment variables. The defaults are the values measured in the paper.

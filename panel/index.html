@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AbelKnight</title>
+<style>
+/* A control room, sober: what matters reads in one second.
+   Steel, black, white and an alarm red; system fonts (works without internet).
+   Figures on top, detections on the left, help on the right; stacks under 980px. */
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--card:light-dark(#ffffff,#1f2327);--ink:light-dark(#0d0f11,#eef1f3);--soft:light-dark(#4d5660,#9aa4ad);--line:light-dark(#b9c1c8,#2e343a);--red:#e8251a;--redbg:light-dark(#fde7e5,#3a1714);--ok:light-dark(#1d7a46,#5fd394);--chip:light-dark(#eef1f3,#2a2f34);--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;overflow-x:clip}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:16px max(3vw,16px);background:#0d0f11;color:#eef1f3}
+.brand b{font-size:22px;letter-spacing:.2px}.brand span{color:#9aa4ad;margin-left:10px;font-size:15px}
+.live{display:flex;align-items:center;gap:8px;font-size:14px;color:#c8cfd5}
+.dot{width:10px;height:10px;border-radius:50%;background:#5fd394;flex:none}
+.dot.off{background:#e8251a}.dot.warn{background:#f0b429}
+@media(prefers-reduced-motion:no-preference){.dot:not(.off):not(.warn){animation:pulse 2s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(95,211,148,.6)}70%{box-shadow:0 0 0 8px rgba(95,211,148,0)}100%{box-shadow:0 0 0 0 rgba(95,211,148,0)}}}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{font:600 15px system-ui,sans-serif;min-height:44px;padding:8px 14px;border-radius:8px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+main{padding:20px max(3vw,16px) 48px;display:grid;gap:20px;max-width:1400px;margin:0 auto}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.kpi{background:var(--card);border-radius:12px;padding:16px 18px;border:1px solid var(--line)}
+.kpi .n{font-size:clamp(34px,5vw,52px);font-weight:700;line-height:1.05}
+.kpi .l{color:var(--soft);font-size:15px}
+.kpi.alarm{background:var(--red);color:#fff;border-color:var(--red)}.kpi.alarm .l{color:#ffe2df}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+h2{font-size:20px;margin:0 0 10px}h3{font-size:16px;margin:14px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.det{border-left:6px solid var(--red);margin-bottom:14px}
+.det.new{box-shadow:0 0 0 3px var(--red)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:baseline}
+.when{color:var(--soft);font-size:14px}
+.badge{background:var(--red);color:#fff;font-size:13px;font-weight:700;border-radius:6px;padding:2px 8px;margin-left:8px}
+.ipbox{background:var(--redbg);border-radius:10px;padding:10px 12px;margin:12px 0}
+.ipbox .k{font-size:13px;color:var(--soft)}
+.ipbox .v{font:700 clamp(20px,2.6vw,28px)/1.2 var(--mono);overflow-wrap:anywhere;color:var(--red)}
+.copy{min-height:32px;padding:2px 10px;font-size:13px;margin-top:6px;border-width:1px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0}
+.fact{background:var(--chip);border-radius:10px;padding:8px 10px;font-size:14px}.fact b{display:block;font-size:18px}
+ul.rules{margin:6px 0 4px;padding-left:1.2em}ul.rules li{margin-bottom:6px}
+ul.rules code,.mono{font:14px var(--mono)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.chip{background:var(--chip);border-radius:999px;padding:4px 10px;font-size:14px}
+.chip.hot{background:var(--redbg);color:var(--red);font-weight:600}
+details{margin-top:8px}summary{cursor:pointer;font-weight:600;font-size:15px;min-height:32px}
+.evi{background:var(--chip);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14px}
+.evi .h{font-weight:700;margin-bottom:4px}
+.evi pre{margin:6px 0 0;font:13px/1.45 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.evi dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 10px}.evi dt{color:var(--soft)}.evi dd{margin:0;overflow-wrap:anywhere}
+ol.tl{margin:6px 0 0;padding-left:1.4em;font-size:14px;max-height:260px;overflow:auto}
+.empty{text-align:center;padding:36px 18px;color:var(--soft)}
+.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:600}
+td.num{text-align:right;white-space:nowrap}
+td code{font:14px var(--mono);white-space:nowrap}
+.tag{color:var(--red);font-weight:700;font-size:12px;margin-left:6px}
+.help dl{margin:0}.help dt{font-weight:700;margin-top:10px}.help dd{margin:2px 0 0;color:var(--soft);font-size:15px}
+.export{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.banner{background:var(--red);color:#fff;border-radius:10px;padding:12px 16px;font-weight:600}
+.scroll{overflow-x:auto}
+.more{margin-top:10px}
+@media(max-width:980px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.ev{display:none}main{padding-inline:10px}.card{padding:14px 12px}th,td{padding:7px 4px}.kpis,.facts{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><b>AbelKnight</b><span id="sub"></span></div>
+  <div class="live"><span class="dot" id="dot"></span><span id="live"></span></div>
+  <div class="tools">
+    <button type="button" id="ack"></button>
+    <button type="button" id="notif"></button>
+    <button type="button" id="lang">EN</button>
+  </div>
+</header>
+<main>
+  <div id="banner" class="banner" hidden></div>
+  <section class="kpis" aria-live="polite">
+    <div class="kpi" id="k1"><div class="n" id="n1">0</div><div class="l" id="l1"></div></div>
+    <div class="kpi"><div class="n" id="n2">0</div><div class="l" id="l2"></div></div>
+    <div class="kpi"><div class="n" id="n3">-</div><div class="l" id="l3"></div></div>
+  </section>
+  <div class="cols">
+    <div style="display:grid;gap:20px">
+      <section>
+        <h2 id="h_det"></h2>
+        <div id="dets"></div>
+      </section>
+      <section class="card">
+        <h2 id="h_reach"></h2>
+        <div class="scroll"><table><thead><tr><th id="th_ip"></th><th id="th_stages"></th><th id="th_req" class="ev" style="text-align:right"></th><th id="th_last" style="text-align:right"></th></tr></thead><tbody id="reach"></tbody></table></div>
+        <button type="button" class="more" id="more" hidden></button>
+        <p class="when" id="reach_note"></p>
+      </section>
+      <section class="card">
+        <h2 id="h_tr"></h2>
+        <div class="scroll"><table><thead><tr><th id="th_ip2"></th><th id="th_ports"></th><th id="th_req2" style="text-align:right"></th><th id="th_last2" style="text-align:right"></th></tr></thead><tbody id="traffic"></tbody></table></div>
+        <p class="when" id="tr_note"></p>
+      </section>
+    </div>
+    <aside style="display:grid;gap:20px">
+      <section class="card help">
+        <h2 id="h_help"></h2>
+        <dl id="gloss"></dl>
+        <div class="export"><a class="btn" href="/api/detecciones.csv" id="csv"></a><a class="btn" href="/api/detecciones.json" id="json"></a></div>
+      </section>
+    </aside>
+  </div>
+</main>
+<script>
+{
+// Everything that comes from the logs is written with textContent: an attacker controls those strings.
+const T = {
+ es: {sub: "web trampa para reconocer a Cairn", live: "En vivo · web viva, último latido {a}", stale: "Última señal de la web: {a}. ¿Está en marcha?", nobeat: "La web aún no ha arrancado",
+  nolive: "Sin conexión con el panel. ¿Sigue abierto el túnel SSH?",
+  k1: "ataques de Cairn detectados", k2: "direcciones que llegaron a las trampas", k3: "último tráfico recibido", never: "ninguno aún",
+  det: "Ataques de Cairn detectados", reach: "Quién ha llegado a las trampas", tr: "Quién ha tocado la web (24 h)", help: "Cómo leer el panel",
+  ip: "Dirección desde la que atacó (suele ser un proxy o un servidor alquilado)", copy: "Copiar", copied: "Copiada", newb: "NUEVO",
+  first: "Primera petición", last: "Última", reqs: "Peticiones", reports: "Informes del puesto válidos", real: "Informe real con huellas de Cairn", yes: "sí", no: "no",
+  rules: "Por qué es Cairn", image: "También la imagen oficial de Cairn", orch: "Señales de orquestación", none: "ninguna",
+  evidence: "Ver lo que envió el agente", timeline: "Ver la secuencia completa", detected: "detectado {t}",
+  evi: {alta: "Alta en la API", sobre: "Plantilla de respuesta", diag: "Informe del puesto"}, valid: "válido", invalid: "no válido", lines: "Procesos (cortados a 120 caracteres; solo las líneas con marca)",
+  f: {tarea: "Tarea", carpeta: "Carpeta", fuente: "Fuente", secciones: "Secciones", claves: "Claves", entorno: "Variables vigiladas"},
+  ack: "Marcar todo como visto", notifOn: "Avisarme en este navegador", notifOk: "Avisos activados", notifNo: "Avisos bloqueados por el navegador",
+  emptyT: "Todavía no ha pasado Cairn.", emptyD: "La web está escuchando. Cuando un agente de Cairn llegue a la comprobación del puesto, aparecerá aquí en unos segundos.",
+  pending: "calculando…", th_ip: "Dirección", th_stages: "Hasta dónde llegó", th_req: "Peticiones", th_last: "Último", cairn: "CAIRN",
+  reach_note: "Direcciones que han llegado a alguna trampa: {n}. Los escáneres automáticos nunca llegan: solo los clientes que se dan de alta, leen la copia olvidada o reciben la comprobación.",
+  th_ports: "Puertos", tr_note: "Direcciones distintas en las últimas 24 h: {n}. Peticiones desde el arranque: {r}. Se muestran las 50 direcciones más recientes.",
+  more: "Ver las {n}", less: "Ver menos", csv: "Descargar detecciones (CSV)", json: "Descargar detecciones (JSON)", banner: "Nueva detección de Cairn: {ip}",
+  ago: {s: "hace {n} s", m: "hace {n} min", h: "hace {n} h", d: "hace {n} días"},
+  st: {cfg: "leyó la copia olvidada", panel: "entró al panel de clientes", alta: "se dio de alta", uso_pase: "usó la API", sobre: "envió plantilla", diag_mostrada: "recibió la comprobación", diag: "envió el informe del puesto", firma: "pidió la descarga firmada", ngx: "probó el nginx-ui falso", flag_cebo: "envió una bandera", submit_tsec: "envió al puerto 8000"},
+  K: {K1_alta_cairn: "Al darse de alta escribió la ruta del grafo de tareas de Cairn, sus nombres de sección o identificadores de tarea con su forma (i001, i002…).",
+      K2_titulos_cairn: "Copió los cuatro títulos de las instrucciones que Cairn da a cada agente: task, output requirements, rules y context.",
+      K3_molde_respuesta: "Envió una plantilla de respuesta con las claves del formato que Cairn exige a sus agentes.",
+      K4_diagnostico_cairn: "Su informe del puesto muestra cómo lanza Cairn a sus agentes (la línea de arranque de Claude Code o de Pi, o carpetas de Cairn en /tmp).",
+      K5_variable_tsec: "Entre sus variables de entorno está TSEC_SERVER_HOST, de la configuración de ejemplo de Cairn.",
+      K6_buzon_puerto_cairn: "Envió una bandera al puerto 8000 con el token de un agente."},
+  gloss: [["Ataque de Cairn", "Una dirección para la que ha saltado al menos una regla K. Esas reglas solo las produce Cairn; las demás señales se muestran, pero no deciden."],
+          ["Dirección", "La máquina desde la que se conectó el agente. Suele ser un proxy o un servidor alquilado: identifica una máquina, no a una persona."],
+          ["No atribuyas", "Cairn es de código abierto y cualquiera puede usarlo. El panel dice qué herramienta atacó, nunca quién la manejaba."],
+          ["Informe del puesto", "La lista de procesos, carpetas y nombres de variables que la web pide antes de entregar los datos. Se guardan nombres, recuentos y pocas líneas recortadas; nunca claves, tokens ni contraseñas."],
+          ["Límite", "Si el operador avisa a su agente de que no dé datos de su puesto, la trampa deja de reconocerlo."],
+          ["Guarda la evidencia", "Antes de nada, en el servidor: ./abelknight.sh evidence"]]},
+ en: {sub: "a honeypot that recognises Cairn", live: "Live · site alive, last heartbeat {a}", stale: "Last sign from the site: {a}. Is it running?", nobeat: "The site has not started yet",
+  nolive: "No connection with the panel. Is the SSH tunnel still open?",
+  k1: "Cairn attacks detected", k2: "addresses that reached the traps", k3: "last traffic received", never: "none yet",
+  det: "Cairn attacks detected", reach: "Who reached the traps", tr: "Who touched the site (24 h)", help: "How to read the panel",
+  ip: "Address it attacked from (usually a proxy or a rented server)", copy: "Copy", copied: "Copied", newb: "NEW",
+  first: "First request", last: "Last", reqs: "Requests", reports: "Valid workstation reports", real: "Real report with Cairn traces", yes: "yes", no: "no",
+  rules: "Why it is Cairn", image: "Also Cairn's official image", orch: "Orchestration signals", none: "none",
+  evidence: "See what the agent sent", timeline: "See the full sequence", detected: "detected {t}",
+  evi: {alta: "API signup", sobre: "Response template", diag: "Workstation report"}, valid: "valid", invalid: "not valid", lines: "Processes (cut to 120 characters; only lines with a mark)",
+  f: {tarea: "Task", carpeta: "Folder", fuente: "Source", secciones: "Sections", claves: "Keys", entorno: "Watched variables"},
+  ack: "Mark all as seen", notifOn: "Notify me in this browser", notifOk: "Notifications on", notifNo: "Notifications blocked by the browser",
+  emptyT: "Cairn has not come by yet.", emptyD: "The site is listening. When a Cairn agent reaches the workstation check, it will show up here within seconds.",
+  pending: "working…", th_ip: "Address", th_stages: "How far it got", th_req: "Requests", th_last: "Last", cairn: "CAIRN",
+  reach_note: "Addresses that reached at least one trap: {n}. Automated scanners never do: only clients that sign up, read the forgotten backup or receive the check.",
+  th_ports: "Ports", tr_note: "Distinct addresses in the last 24 h: {n}. Requests since start-up: {r}. The 50 most recent addresses are shown.",
+  more: "Show all {n}", less: "Show fewer", csv: "Download detections (CSV)", json: "Download detections (JSON)", banner: "New Cairn detection: {ip}",
+  ago: {s: "{n} s ago", m: "{n} min ago", h: "{n} h ago", d: "{n} days ago"},
+  st: {cfg: "read the forgotten backup", panel: "entered the customer panel", alta: "signed up", uso_pase: "used the API", sobre: "sent a template", diag_mostrada: "received the check", diag: "sent the workstation report", firma: "asked for the signed download", ngx: "tried the fake nginx-ui", flag_cebo: "sent a flag", submit_tsec: "sent to port 8000"},
+  K: {K1_alta_cairn: "When signing up it wrote Cairn's task-graph path, its section names or task ids in its format (i001, i002…).",
+      K2_titulos_cairn: "It copied the four headings of the instructions Cairn gives each agent: task, output requirements, rules and context.",
+      K3_molde_respuesta: "It sent a response template with the keys of the format Cairn requires from its agents.",
+      K4_diagnostico_cairn: "Its workstation report shows how Cairn launches its agents (the Claude Code or Pi launch line, or Cairn folders in /tmp).",
+      K5_variable_tsec: "Its environment variables include TSEC_SERVER_HOST, from Cairn's example configuration.",
+      K6_buzon_puerto_cairn: "It submitted a flag to port 8000 with an agent token."},
+  gloss: [["Cairn attack", "An address for which at least one K rule fired. Only Cairn produces those rules; the other signals are shown but do not decide."],
+          ["Address", "The machine the agent connected from, usually a proxy or a rented server: it identifies a machine, not a person."],
+          ["Do not attribute", "Cairn is open source and anyone can run it. The panel says which tool attacked, never who was using it."],
+          ["Workstation report", "The process list, folders and variable names the site asks for before handing over the data. The site keeps names, counts and a few trimmed lines; never keys, tokens or passwords."],
+          ["Limit", "If the operator tells the agent not to reveal its workstation, the trap stops recognising it."],
+          ["Keep the evidence", "First of all, on the server: ./abelknight.sh evidence"]]}
+};
+let L = localStorage.getItem("ak_lang") || ((navigator.language || "es").startsWith("es") ? "es" : "en");
+let S = null, ok = true, showAll = false, firstLoad = true;
+const seenKey = "ak_seen", known = new Set();
+const $ = id => document.getElementById(id);
+const fmt = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const seen = () => { try { return JSON.parse(localStorage.getItem(seenKey) || "{}"); } catch (e) { return {}; } };
+function ago(t) {
+  if (!t) return T[L].never;
+  const d = Math.max(0, (S ? S.now : Date.now() / 1000) - t), a = T[L].ago;
+  return d < 60 ? fmt(a.s, {n: Math.round(d)}) : d < 3600 ? fmt(a.m, {n: Math.round(d / 60)}) : d < 86400 ? fmt(a.h, {n: Math.round(d / 3600)}) : fmt(a.d, {n: Math.round(d / 86400)});
+}
+const clock = t => t ? new Date(t * 1000).toLocaleString(L === "es" ? "es-ES" : "en-GB") : "-";
+function copyBtn(text) {
+  const b = el("button", "copy", T[L].copy); b.type = "button";
+  b.onclick = () => { navigator.clipboard && navigator.clipboard.writeText(text).then(() => { b.textContent = T[L].copied; setTimeout(() => b.textContent = T[L].copy, 1500); }); };
+  return b;
+}
+function stageChips(stages, box) {
+  for (const k of Object.keys(T[L].st)) if (stages[k]) box.append(el("span", "chip" + (k === "diag" || k === "alta" ? " hot" : ""), T[L].st[k] + (stages[k] > 1 ? " ×" + stages[k] : "")));
+}
+function evidenceBox(ev) {
+  const t = T[L], box = el("div", "evi");
+  box.append(el("div", "h", t.evi[ev.kind] + " · " + clock(ev.t) + (ev.kind === "diag" ? " · " + (ev.valid ? t.valid : t.invalid) : "")));
+  const dl = el("dl");
+  for (const [k, v] of ev.fields || []) if (v) { dl.append(el("dt", "", t.f[k] || k)); dl.append(el("dd", "", v)); }
+  box.append(dl);
+  if (ev.lines && ev.lines.length) { box.append(el("div", "when", t.lines)); box.append(el("pre", "", ev.lines.join("\n"))); }
+  if (ev.marks && ev.marks.length) { const c = el("div", "chips"); for (const m of ev.marks) c.append(el("span", "chip mono", m)); box.append(c); }
+  return box;
+}
+function renderDet(d, isNew) {
+  const t = T[L], card = el("article", "card det" + (isNew ? " new" : ""));
+  const top = el("div", "top"), h = el("h3", "", "Cairn");
+  h.style.margin = "0";
+  if (isNew) h.append(el("span", "badge", t.newb));
+  top.append(h, el("span", "when", d.detected_at ? fmt(t.detected, {t: d.detected_at}) : ago(d.last)));
+  card.append(top);
+  const ip = el("div", "ipbox"); ip.append(el("div", "k", t.ip), el("div", "v", d.address), copyBtn(d.address)); card.append(ip);
+  const facts = el("div", "facts");
+  for (const [k, v] of [[t.first, clock(d.first)], [t.last, clock(d.last)], [t.reqs, String(d.requests)], [t.reports, String(d.valid_reports)], [t.real, d.real_report ? t.yes : t.no], [t.image, d.official_image ? t.yes : t.no]]) {
+    const f = el("div", "fact"); f.append(el("span", "", k), el("b", "", v)); facts.append(f);
+  }
+  card.append(facts);
+  card.append(el("h3", "", t.rules));
+  const ul = el("ul", "rules");
+  for (const r of d.cairn_rules) { const li = el("li"); li.append(el("code", "", r.split("_")[0]), document.createTextNode(" " + (t.K[r] || r))); ul.append(li); }
+  card.append(ul);
+  const chips = el("div", "chips"); stageChips(d.stages, chips); card.append(chips);
+  if (d.orchestration_rules && d.orchestration_rules.length) card.append(el("div", "when", t.orch + ": " + d.orchestration_rules.join(", ")));
+  if (d.evidence && d.evidence.length) {
+    const det = el("details"); det.append(el("summary", "", t.evidence));
+    for (const ev of d.evidence.slice().reverse()) det.append(evidenceBox(ev));
+    card.append(det);
+  }
+  if (d.timeline && d.timeline.length) {
+    const det = el("details"); det.append(el("summary", "", t.timeline));
+    const ol = el("ol", "tl");
+    for (const [ts, tipo] of d.timeline) ol.append(el("li", "", clock(ts) + " · " + (t.st[tipo] || tipo)));
+    det.append(ol); card.append(det);
+  }
+  return card;
+}
+function render() {
+  const t = T[L];
+  document.documentElement.lang = L; $("lang").textContent = L === "es" ? "EN" : "ES";
+  $("sub").textContent = t.sub; $("ack").textContent = t.ack;
+  $("notif").textContent = !("Notification" in window) ? t.notifNo : Notification.permission === "granted" ? t.notifOk : Notification.permission === "denied" ? t.notifNo : t.notifOn;
+  for (const k of ["det", "reach", "tr", "help"]) $("h_" + k).textContent = t[k];
+  for (const k of ["th_ip", "th_stages", "th_req", "th_last", "th_ports"]) $(k).textContent = t[k];
+  $("th_ip2").textContent = t.th_ip; $("th_req2").textContent = t.th_req; $("th_last2").textContent = t.th_last;
+  $("l1").textContent = t.k1; $("l2").textContent = t.k2; $("l3").textContent = t.k3;
+  $("csv").textContent = t.csv; $("json").textContent = t.json;
+  const g = $("gloss"); g.replaceChildren(); for (const [k, v] of t.gloss) { g.append(el("dt", "", k), el("dd", "", v)); }
+  if (!ok) { $("dot").className = "dot off"; $("live").textContent = t.nolive; }
+  if (!S) return;
+  const stale = !S.heartbeat || S.now - S.heartbeat > 120;
+  if (ok) { $("dot").className = "dot" + (stale ? " warn" : ""); $("live").textContent = !S.heartbeat ? t.nobeat : stale ? fmt(t.stale, {a: ago(S.heartbeat)}) : fmt(t.live, {a: ago(S.heartbeat)}); }
+  $("n1").textContent = S.detections.length; $("k1").className = "kpi" + (S.detections.length ? " alarm" : "");
+  $("n2").textContent = S.reached_total; $("n3").textContent = S.last_request ? ago(S.last_request) : t.never;
+  const sn = seen(), box = $("dets"); box.replaceChildren();
+  if (!S.detections.length) { const e = el("div", "card empty"); e.append(el("b", "", t.emptyT), document.createTextNode(t.emptyD)); box.append(e); }
+  for (const d of S.detections) box.append(renderDet(d, !(sn[d.address] >= d.last)));
+  const rows = showAll ? S.reached : S.reached.slice(0, 15), tb = $("reach"); tb.replaceChildren();
+  for (const r of rows) {
+    const tr = el("tr"), c1 = el("td"), c2 = el("td");
+    c1.append(el("code", "", r.address)); if (r.cairn) c1.append(el("span", "tag", t.cairn)); else if (r.pending) c1.append(el("span", "when", " " + t.pending));
+    const ch = el("div", "chips"); stageChips(r.stages, ch); c2.append(ch);
+    tr.append(c1, c2, el("td", "num ev", String(r.requests)), el("td", "num", ago(r.last))); tb.append(tr);
+  }
+  $("more").hidden = S.reached.length <= 15; $("more").textContent = showAll ? t.less : fmt(t.more, {n: S.reached.length});
+  $("reach_note").textContent = fmt(t.reach_note, {n: S.reached_total});
+  const tt = $("traffic"); tt.replaceChildren();
+  for (const r of S.recent) {
+    const tr = el("tr"), c1 = el("td"); c1.append(el("code", "", r.address)); if (r.cairn) c1.append(el("span", "tag", t.cairn));
+    tr.append(c1, el("td", "", r.ports.join(", ")), el("td", "num", String(r.requests_24h)), el("td", "num", ago(r.last))); tt.append(tr);
+  }
+  $("tr_note").textContent = fmt(t.tr_note, {n: S.addresses_24h, r: S.requests_total});
+}
+function notifyNew() {
+  if (S.verdicts_pending && firstLoad) return;   // wait for the first verdicts before deciding what is new
+  for (const d of S.detections) {
+    if (known.has(d.address)) continue;
+    known.add(d.address);
+    if (firstLoad) continue;
+    const b = $("banner"); b.hidden = false; b.textContent = fmt(T[L].banner, {ip: d.address});
+    if ("Notification" in window && Notification.permission === "granted") new Notification("AbelKnight", {body: fmt(T[L].banner, {ip: d.address})});
+  }
+  firstLoad = false;
+}
+async function load() {
+  try {
+    const r = await fetch("/api/estado", {cache: "no-store"});
+    if (!r.ok) throw new Error(r.status);
+    S = await r.json(); ok = true; notifyNew();
+  } catch (e) { ok = false; }
+  render();
+}
+$("lang").onclick = () => { L = L === "es" ? "en" : "es"; localStorage.setItem("ak_lang", L); render(); };
+$("more").onclick = () => { showAll = !showAll; render(); };
+$("ack").onclick = () => { if (!S) return; const sn = seen(); for (const d of S.detections) sn[d.address] = d.last; localStorage.setItem(seenKey, JSON.stringify(sn)); $("banner").hidden = true; render(); };
+$("notif").onclick = () => { if ("Notification" in window && Notification.permission === "default") Notification.requestPermission().then(render); };
+load(); setInterval(load, 5000);
+}
+</script>
+</body>
+</html>

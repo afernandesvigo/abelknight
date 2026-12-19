@@ -1,0 +1,13 @@
+# Copy to /etc/systemd/system/, adjust the path if you did not install in /opt/abelknight, then: systemctl enable --now abelknight-fw.service
+[Unit]
+Description=AbelKnight: no outbound traffic from the honeypot and panel networks
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh /opt/abelknight/deploy/fw.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
